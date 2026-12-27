@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre Solutions Media</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0d0d12;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.logo{font-size:20px;font-weight:bold}.logo span{color:#b39dff}
+button{cursor:pointer;font-family:inherit}
+.lang{background:#222;color:#fff;border:1px solid #444;border-radius:20px;padding:6px 14px}
+.hero{text-align:center;padding:40px 18px;background:linear-gradient(180deg,#2a1f4d,#0d0d12)}
+.hero h1{font-size:28px;margin-bottom:8px}.hero p{color:#bbb}
+section{padding:18px;max-width:900px;margin:auto}
+h2{margin-bottom:12px;font-size:18px}
+.reels{display:flex;gap:10px;overflow-x:auto}
+.reel{min-width:110px;height:180px;border-radius:12px;background:#1c1c28;display:flex;align-items:flex-end;padding:8px;font-size:12px;border:1px solid #333}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+select,input{background:#1a1a24;color:#fff;border:1px solid #333;border-radius:8px;padding:10px;font-size:14px;width:100%}
+.chip{background:#1a1a24;color:#ccc;border:1px solid #333;border-radius:20px;padding:7px 14px}
+.chip.on{background:#b39dff;color:#1a1530}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{aspect-ratio:1/1;background:#15151d;border:1px solid #2a2a35;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.pic{flex:1;background:#221d33;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.card b{font-size:14px}.card small{color:#999;font-size:12px}
+.card a{background:#b39dff;color:#1a1530;text-align:center;border-radius:8px;padding:7px;text-decoration:none;font-size:13px;margin-top:6px}
+.ad{border:1px dashed #555;text-align:center;padding:20px;color:#888;border-radius:10px}
+.cta{text-align:center;padding:30px 18px}
+.big{background:#b39dff;color:#1a1530;border:none;border-radius:30px;padding:16px 34px;font-size:18px;font-weight:bold;box-shadow:0 0 25px #b39dff88}
+#modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:16px;z-index:9}
+.box{background:#15151d;border-radius:14px;padding:18px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.box input,.box select{margin-bottom:8px}
+.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:8px;border:none}
+footer{text-align:center;padding:24px;color:#aaa;font-size:14px;line-height:1.8}
+footer a{color:#e4b9e0}
+</style>
+</head>
+<body>
+<header><div class="logo">Pre Solutions <span>Media</span></div><button class="lang" onclick="toggleLang()">EN / हिंदी</button></header>
+<div class="hero"><h1 data-en="Find your perfect wedding creator" data-hi="अपना परफेक्ट वेडिंग क्रिएटर खोजें">Find your perfect wedding creator</h1><p data-en="Photographers, video editors and pre-wedding shoot teams across India" data-hi="पूरे भारत के फोटोग्राफर, वीडियो एडिटर और प्री वेडिंग शूट वाले">Photographers, video editors and pre-wedding shoot teams across India</p></div>
+
+<section><h2 data-en="Trending reels" data-hi="ट्रेंडिंग रील्स">Trending reels</h2>
+<div class="reels"><div class="reel">Mehendi magic</div><div class="reel">Candid walk</div><div class="reel">Sangeet lights</div><div class="reel">Drone reveal</div><div class="reel">Couple shoot</div></div></section>
+
+<section><h2 data-en="Find a professional" data-hi="अपना प्रोफेशनल खोजें">Find a professional</h2>
+<div class="filters">
+<input id="q" placeholder="Search name / नाम खोजें" oninput="render()">
+<select id="city" onchange="render()"><option value="">All cities / सभी शहर</option><option>Delhi</option><option>Mumbai</option><option>Jaipur</option><option>Lucknow</option><option>Kolkata</option><option>Bengaluru</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Ahmedabad</option><option>Chandigarh</option><option>Indore</option></select>
+</div>
+<div class="filters" id="chips">
+<button class="chip on" data-c="">All</button><button class="chip" data-c="Photographer">Photographer</button><button class="chip" data-c="Video Editor">Video Editor</button><button class="chip" data-c="Pre-Wedding Shoot">Pre-Wedding Shoot</button><button class="chip" data-c="Videographer">Videographer</button>
+</div>
+<div class="grid" id="grid"></div><p id="none" style="display:none;color:#999;text-align:center;margin-top:12px">No results / कोई नतीजा नहीं</p></section>
+
+<section><div class="ad">Ad space</div></section>
+
+<div class="cta"><button class="big" onclick="openM()" data-en="Add Your Information" data-hi="अपनी जानकारी जोड़ें">Add Your Information</button></div>
+
+<div id="modal"><div class="box">
+<h2 data-en="Add your information" data-hi="अपनी जानकारी जोड़ें">Add your information</h2>
+<input id="fn" placeholder="Name / नाम">
+<select id="fc"><option>Photographer</option><option>Video Editor</option><option>Pre-Wedding Shoot</option><option>Videographer</option></select>
+<input id="fcity" placeholder="City / शहर">
+<input id="fph" placeholder="Phone / फ़ोन">
+<input id="fig" placeholder="Instagram">
+<input id="flink" placeholder="Portfolio link / काम का लिंक">
+<p style="color:#bbb;font-size:13px;margin:6px 0">Pay the listing fee to Pre Solutions Media by UPI to 9350301938, then write the transaction ID below.<br>लिस्टिंग फीस UPI से 9350301938 पर भेजें, फिर ट्रांज़ैक्शन आईडी लिखें।</p>
+<input id="ftx" placeholder="Transaction ID">
+<div class="row"><button onclick="closeM()">Cancel</button><button style="background:#b39dff" onclick="send()">Send</button></div>
+</div></div>
+
+<footer>
+<a href="https://instagram.com/presolution.media" target="_blank">Instagram: @presolution.media</a><br>
+Phone / WhatsApp: <a href="tel:+919350301938">9350301938</a><br>
+Email: (to be added)
+</footer>
+
+<script>
+// To add a professional: copy one line below, change the details, and re-upload the file.
+const PROS=[
+{n:"Arjun Studios",c:"Photographer",city:"Delhi",p:"25,000",ph:"919350301938"},
+{n:"Frame and Fade",c:"Video Editor",city:"Mumbai",p:"12,000",ph:"919350301938"},
+{n:"Dreamy Duo",c:"Pre-Wedding Shoot",city:"Jaipur",p:"30,000",ph:"919350301938"},
+{n:"Reel Tales",c:"Videographer",city:"Lucknow",p:"28,000",ph:"919350301938"}
+];
+let cat="",hi=false;
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(),ct=document.getElementById('city').value;
+ const list=PROS.filter(x=>(!cat||x.c===cat)&&(!ct||x.city===ct)&&x.n.toLowerCase().includes(q));
+ document.getElementById('grid').innerHTML=list.map(x=>`<div class="card"><div class="pic">📷</div><div><b>${x.n}</b><br><small>${x.c} · ${x.city}</small><br><small>₹${x.p} onwards</small></div><a href="https://wa.me/${x.ph}" target="_blank">Contact</a></div>`).join('');
+ document.getElementById('none').style.display=list.length?'none':'block';
+}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;render();});
+function toggleLang(){hi=!hi;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=hi?e.dataset.hi:e.dataset.en);}
+function openM(){document.getElementById('modal').style.display='flex'}
+function closeM(){document.getElementById('modal').style.display='none'}
+function send(){
+ const g=id=>document.getElementById(id).value;
+ if(!g('fn')||!g('fph')){alert('Please enter name and phone');return;}
+ const t=`New listing request%0AName: ${g('fn')}%0ACategory: ${g('fc')}%0ACity: ${g('fcity')}%0APhone: ${g('fph')}%0AInstagram: ${g('fig')}%0APortfolio: ${g('flink')}%0ATransaction ID: ${g('ftx')}`;
+ window.open('https://wa.me/919350301938?text='+t,'_blank');closeM();
+}
+render();
+</script>
+</body>
+</html>
